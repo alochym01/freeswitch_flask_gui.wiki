@@ -117,3 +117,4 @@ host    	all             all       	127.0.0.1/32   	md5
 ### Install flask and packages dependancy
 1. [Install pyenv installer](https://github.com/pyenv/pyenv-installer)
 2. [Install pyenv](https://github.com/pyenv/pyenv)
+3. Using flask, gunicorn, nginx and systemd
