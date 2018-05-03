@@ -1,5 +1,3 @@
-# The goal of repository
-- There are many GUI for freeswitch as a backend. This project is using for my free time freeswitch GUI
 ## Network Topology
 ```
            ++++++++++++++    ++++++++++++++    ++++++++++++++
