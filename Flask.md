@@ -14,9 +14,9 @@ python -m venv pyflask
 source /home/hadn/pyflask/bin/activate
 ```
 3. Install flask and nginx
-   1  pip install flask flask-migrate flask-debugtoolbar flask-login flask-sqlalchemy psycopg2-binary flask-wtf gunicorn
-   2  yum install -y nginx
-   3  download and untar source code
+   -  pip install flask flask-migrate flask-debugtoolbar flask-login flask-sqlalchemy psycopg2-binary flask-wtf gunicorn
+   -  yum install -y nginx
+   -  download and untar source code
       + wget https://github.com/alochym01/freeswitch_flask_gui/archive/0.3.tar.gz
       + tar -xvf 0.3.tar.gz
 4. Configuration
