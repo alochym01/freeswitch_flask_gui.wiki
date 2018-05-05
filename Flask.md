@@ -28,9 +28,9 @@ flask db migrate
 flask db upgrade
 flask dbinit
 
-vi ~/.bash_profile
+vi config.py
 
-export DATABASE_URL="postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
+SQLALCHEMY_DATABASE_URI = "postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
 ```
 5. Using flask, gunicorn, nginx and systemd
   - systemd
