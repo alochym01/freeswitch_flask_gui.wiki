@@ -11,27 +11,41 @@ python -m venv pyflask
 ```
 - using python virtual environment
 ```
-source 
+source pyflask/bin/activate
 ```
-3. Install flask
-- pip install Flask Flask-Migrate Flask-DebugToolbar Flask-Login Flask-SQLAlchemy psycopg2-binary Flask-WTF gunicorn
-4. Using flask, gunicorn, nginx and systemd
+3. Install flask and nginx
+   3.1  pip install flask flask-migrate flask-debugtoolbar flask-login flask-sqlalchemy psycopg2-binary flask-wtf gunicorn
+   3.2  yum install -y nginx
+   3.3  download and untar source code
+        + wget https://github.com/alochym01/freeswitch_flask_gui/archive/0.3.tar.gz
+        + tar -xvf 0.3.tar.gz
+4. Configuration
+- run all requirement steps
+```
+export DATABASE_URL="postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
+flask db init
+flask db migrate
+flask db upgrade
+flask dbinit
+```
+5. Using flask, gunicorn, nginx and systemd
 - systemd
 ```
+vi /etc/systemd/system/flaskapp.service
+
 [Unit]
 Description = Flask GUI for Freeswitch
-After = network.target
-After = postgresql-9.6.service
+After = network.target postgresql-9.6.service redis.service
 
 [Service]
 PermissionsStartOnly = true
 PIDFile = /run/flask_app/flask_app.pid
 User = hadn
 Group = hadn
-WorkingDirectory = /mnt/fs_gui
+WorkingDirectory = /home/hadn/freeswitch_flask_gui-0.3
 ExecStartPre = /bin/mkdir /run/flask_app
 ExecStartPre = /bin/chown -R hadn:hadn /run/flask_app
-ExecStart = /home/hadn/.local/share/virtualenvs/flask_large_admin_gui-EPTiH8UD/bin/gunicorn freeswitch:app -b 127.0.0.1:8000 -w 4 --pid /run/flask_app/flask_app.pid
+ExecStart = /home/hadn/pyflask/bin/gunicorn freeswitch:app -b 127.0.0.1:8000 -w 4 --pid /run/flask_app/flask_app.pid
 ExecReload = /bin/kill -s HUP $MAINPID
 ExecStop = /bin/kill -s TERM $MAINPID
 ExecStopPost = /bin/rm -rf /run/flask_app
@@ -75,7 +89,7 @@ server {
 
     location /static {
         # handle static files directly, without forwarding to the application
-        alias /mnt/fs_gui/flask_app/static;
+        alias /home/hadn/freeswitch_flask_gui-0.3/flask_app/static;
         expires 30d;
     }
 }
