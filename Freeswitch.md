@@ -14,20 +14,6 @@
 - systemctl stop firewalld
 - systemctl disable freeswitch.service
 4. Dial-plan
-
-5. Mod_lua
-```
-<configuration name="lua.conf" description="LUA Configuration">
-  <settings>
-    <param name="xml-handler-script" value="directory.lua"/>
-    <param name="xml-handler-bindings" value="directory"/>
-  </settings>
-</configuration>
-```
-6. mod_hash
-- using vars.xml
-```<X-PRE-PROCESS cmd="set" data="max_calls=1"/>```
-- dialplan
 ```
     <extension name="Local_Extension">
       <condition field="destination_number" expression="^(10[01][0-9])$">
@@ -61,5 +47,17 @@
       </condition>
     </extension>
 ```
+5. Mod_lua
+```
+<configuration name="lua.conf" description="LUA Configuration">
+  <settings>
+    <param name="xml-handler-script" value="directory.lua"/>
+    <param name="xml-handler-bindings" value="directory"/>
+  </settings>
+</configuration>
+```
+6. mod_hash
+- using vars.xml
+```<X-PRE-PROCESS cmd="set" data="max_calls=1"/>```
 7. mod_callcenter
 8. Mod_event_socket
