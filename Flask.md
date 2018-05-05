@@ -23,13 +23,16 @@ source /home/hadn/pyflask/bin/activate
    - run all requirement steps
 ```
 export DATABASE_URL="postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
+export FLASK_APP=freeswitch.py
 flask db init
 flask db migrate
 flask db upgrade
-flask dbinit
+flask initdb
+
+sudo gpasswd --add nginx hadn
+sudo chmod 7100 /home/hadn
 
 vi config.py
-
 SQLALCHEMY_DATABASE_URI = "postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
 ```
 5. Using flask, gunicorn, nginx and systemd
