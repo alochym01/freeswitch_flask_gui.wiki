@@ -5,11 +5,11 @@
 ### Install flask and packages dependancy
 1. [Install pyenv installer](https://github.com/pyenv/pyenv-installer)
 2. [Install pyenv](https://github.com/pyenv/pyenv)
-- create virtual python directory
+   - create virtual python directory
 ```
 python -m venv pyflask
 ```
-- using python virtual environment
+   - using python virtual environment
 ```
 source /home/hadn/pyflask/bin/activate
 ```
@@ -20,16 +20,20 @@ source /home/hadn/pyflask/bin/activate
       + wget https://github.com/alochym01/freeswitch_flask_gui/archive/0.3.tar.gz
       + tar -xvf 0.3.tar.gz
 4. Configuration
-- run all requirement steps
+   - run all requirement steps
 ```
 export DATABASE_URL="postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
 flask db init
 flask db migrate
 flask db upgrade
 flask dbinit
+
+vi ~/.bash_profile
+
+export DATABASE_URL="postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
 ```
 5. Using flask, gunicorn, nginx and systemd
-- systemd
+  - systemd
 ```
 vi /etc/systemd/system/flaskapp.service
 
@@ -54,7 +58,7 @@ PrivateTmp = true
 [Install]
 WantedBy = multi-user.target
 ```
-- nginx
+  - nginx
 ```
 server {
     # listen on port 80 (http)
