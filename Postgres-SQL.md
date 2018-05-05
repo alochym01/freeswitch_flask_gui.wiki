@@ -3,7 +3,7 @@
 ### Install Postgres SQL
 1. yum install -y epel-release
 2. yum install -y https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
-3. yum install -y postgresql96-server
+3. yum install -y postgresql96-server net-tools
 ### Postgres SQL Configuration
 1. Initialize
 - /usr/pgsql-9.6/bin/postgresql96-setup initdb
