@@ -12,7 +12,7 @@
 ## All Components
 1. using CentOS 7
 2. [Postgres SQL](https://github.com/alochym01/freeswitch_flask_gui/wiki/Postgres-SQL)
-3. [Redis]()
+3. [Redis](https://github.com/alochym01/freeswitch_flask_gui/wiki/Redis)
 4. [Lua](https://github.com/alochym01/freeswitch_flask_gui/wiki/Lua)
 5. [Freeswitch](https://github.com/alochym01/freeswitch_flask_gui/wiki/Freeswitch)
 6. [Flask](https://github.com/alochym01/freeswitch_flask_gui/wiki/Flask)
