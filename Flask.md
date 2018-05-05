@@ -5,6 +5,14 @@
 ### Install flask and packages dependancy
 1. [Install pyenv installer](https://github.com/pyenv/pyenv-installer)
 2. [Install pyenv](https://github.com/pyenv/pyenv)
+- create virtual python directory
+```
+python -m venv pyflask
+```
+- using python virtual environment
+```
+source 
+```
 3. Install flask
 - pip install Flask Flask-Migrate Flask-DebugToolbar Flask-Login Flask-SQLAlchemy psycopg2-binary Flask-WTF gunicorn
 4. Using flask, gunicorn, nginx and systemd
