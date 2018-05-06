@@ -30,7 +30,7 @@ flask db upgrade
 flask initdb
 
 sudo gpasswd --add nginx hadn
-sudo chmod 7100 /home/hadn
+sudo chmod 710 /home/hadn
 
 vi config.py
 SQLALCHEMY_DATABASE_URI = "postgresql://freeswitch:password@127.0.0.1:5432/freeswitch"
