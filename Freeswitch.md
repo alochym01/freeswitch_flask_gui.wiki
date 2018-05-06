@@ -59,6 +59,6 @@
    - systemctl enable freeswitch.service
 6. Shutdown firewalld and disable firewalld
    - systemctl stop firewalld
-   - systemctl disable freeswitch.service
+   - systemctl disable firewalld.service
 7. mod_callcenter
 8. Mod_event_socket
