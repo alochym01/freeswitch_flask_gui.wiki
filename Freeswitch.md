@@ -52,6 +52,7 @@
       </condition>
     </extension>
 ```
+4. Create [lua script](https://github.com/alochym01/freeswitch_flask_gui/blob/master/fs_scripts/directory_v2.lua): ```vi /usr/share/freeswitch/scripts/directory.lua```
 4. Startup
    - systemctl start freeswitch.service
 5. Start up at boot time
